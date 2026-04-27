@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jade Ashley Bino</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet" />
+  <style>
+  
+ 
+    /* --- PERSONAL INFO (edit these CSS variables) --- */
+    :root {
+      --name: "Jade Ashley Bino";
+      --course: "BS Information Technology";
+      --tagline: "Mobile & Web Applications";
+    }
+ 
+  
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+    :root {
+      --black: #0a0a0f;
+      --blue: #1a6bff;
+      --blue-dark: #0d45cc;
+      --blue-glow: rgba(26,107,255,0.18);
+      --white: #f5f5f5;
+      --grey: #1c1c28;
+      --grey-light: #2a2a3d;
+      --grey-muted: #6b6b88;
+      --border: rgba(26,107,255,0.25);
+    }
+ 
+    html { scroll-behavior: smooth; }
+ 
+    body {
+      font-family: "DM Sans", sans-serif;
+      background: var(--black);
+      color: var(--white);
+      min-height: 100vh;
+      overflow-x: hidden;
+      cursor: default;
+    }
+ 
+   
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.5;
+    }
+ 
+    /* --- BLUE AMBIENT BLOB --- */
+    body::after {
+      content: "";
+      position: fixed;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(26,107,255,0.12) 0%, transparent 70%);
+      top: -150px;
+      right: -150px;
+      pointer-events: none;
+      z-index: 0;
+    }
+ 
+  
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem 3rem;
+      backdrop-filter: blur(12px);
+      background: rgba(10,10,15,0.75);
+      border-bottom: 1px solid var(--border);
+    }
+ 
+    .nav-logo {
+      font-family: "Syne", sans-serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: -0.02em;
+      color: var(--white);
+      text-decoration: none;
+    }
+ 
+    .nav-logo span { color: var(--blue); }
+ 
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+ 
+    .nav-links a {
+      color: var(--grey-muted);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 300;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+      position: relative;
+    }
+ 
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 1px;
+      background: var(--blue);
+      transition: width 0.3s;
+    }
+ 
+    .nav-links a:hover { color: var(--white); }
+    .nav-links a:hover::after { width: 100%; }
+ 
+    .nav-links a.active { color: var(--blue); }
+    .nav-links a.active::after { width: 100%; }
+ 
+  
+    .hero {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 0;
+      align-items: center;
+      padding: 7rem 3rem 4rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+ 
+    .hero-text { padding-right: 3rem; }
+ 
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--blue-glow);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 0.35rem 1rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 2rem;
+      animation: fadeSlideUp 0.6s ease both;
+    }
+ 
+    .hero-badge::before {
+      content: "";
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--blue);
+      animation: pulse 2s infinite;
+    }
+ 
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
+    }
+ 
+    .hero-name {
+      font-family: "Syne", sans-serif;
+      font-size: clamp(3.2rem, 7vw, 6rem);
+      font-weight: 800;
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.5rem;
+      animation: fadeSlideUp 0.6s 0.1s ease both;
+    }
+ 
+    .hero-name .highlight {
+      -webkit-text-stroke: 1px var(--blue);
+      color: transparent;
+    }
+ 
+    .hero-course {
+      font-size: 1rem;
+      color: var(--grey-muted);
+      font-weight: 300;
+      max-width: 380px;
+      line-height: 1.7;
+      margin-bottom: 2.5rem;
+      animation: fadeSlideUp 0.6s 0.2s ease both;
+    }
+ 
+    .hero-course strong {
+      color: var(--white);
+      font-weight: 400;
+    }
+ 
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      animation: fadeSlideUp 0.6s 0.3s ease both;
+    }
+ 
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.8rem 1.75rem;
+      border-radius: 6px;
+      font-family: "DM Sans", sans-serif;
+      font-size: 0.875rem;
+      font-weight: 400;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+ 
+    .btn-primary {
+      background: var(--blue);
+      color: #fff;
+    }
+ 
+    .btn-primary:hover {
+      background: var(--blue-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(26,107,255,0.4);
+    }
+ 
+    .btn-ghost {
+      background: transparent;
+      color: var(--grey-muted);
+      border: 1px solid var(--border);
+    }
+ 
+    .btn-ghost:hover {
+      color: var(--white);
+      border-color: rgba(26,107,255,0.6);
+      transform: translateY(-2px);
+    }
+ 
+    /* --- HERO PHOTO CARD --- */
+    .hero-photo-wrap {
+      position: relative;
+      animation: fadeSlideUp 0.6s 0.25s ease both;
+    }
+ 
+    .hero-photo-wrap::before {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--blue) 0%, transparent 60%);
+      z-index: -1;
+    }
+ 
+    .hero-photo-card {
+      background: var(--grey);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      position: relative;
+      transition: transform 0.4s;
+    }
+ 
+    .hero-photo-card:hover { transform: scale(1.02) rotate(-0.5deg); }
+ 
+    .hero-photo-card img {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+    }
+ 
+    .photo-tag {
+      position: absolute;
+      bottom: 1.25rem;
+      left: 1.25rem;
+      background: rgba(10,10,15,0.85);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.6rem 1rem;
+      font-size: 0.75rem;
+    }
+ 
+    .photo-tag span { color: var(--blue); font-weight: 700; }
+ 
+  
+    section {
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 6rem 3rem;
+    }
+ 
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 1.5rem;
+    }
+ 
+    .section-label::before {
+      content: "";
+      width: 2rem; height: 1px;
+      background: var(--blue);
+    }
+ 
+    .section-title {
+      font-family: "Syne", sans-serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: 3rem;
+    }
+ 
+    
+    #about {
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+ 
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+ 
+    
+    .about-card {
+      background: var(--grey);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+      cursor: default;
+    }
+ 
+    .about-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--blue);
+      box-shadow: 0 16px 48px rgba(26,107,255,0.15);
+    }
+ 
+    .about-card h3 {
+      font-family: "Syne", sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 1rem;
+    }
+ 
+    .about-card p {
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: var(--grey-muted);
+      font-weight: 300;
+    }
+ 
+    .about-card p strong { color: var(--white); font-weight: 400; }
+ 
+    .about-card.wide { grid-column: span 2; }
+ 
+   
+    .hobbies-row {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 2rem;
+    }
+ 
+    
+    .hobby-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      background: var(--grey);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      font-size: 0.875rem;
+      font-weight: 300;
+      color: var(--grey-muted);
+      transition: all 0.3s;
+      cursor: default;
+    }
+ 
+    .hobby-tag:hover {
+      background: var(--blue-glow);
+      border-color: var(--blue);
+      color: var(--white);
+      transform: scale(1.05);
+    }
+ 
+    .hobby-icon { font-size: 1rem; }
+ 
+   
+    footer {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding: 2rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+ 
+    footer p { font-size: 0.8rem; color: var(--grey-muted); font-weight: 300; }
+ 
+    footer a {
+      font-family: "Syne", sans-serif;
+      font-size: 0.8rem;
+      color: var(--blue);
+      text-decoration: none;
+    }
+ 
+    footer a:hover { text-decoration: underline; }
+ 
+    /* =============================================
+       ANIMATIONS
+       ============================================= */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+ 
+    /* =============================================
+       SCROLLBAR
+       ============================================= */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--black); }
+    ::-webkit-scrollbar-thumb { background: var(--grey-light); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--blue); }
+  </style>
+</head>
+<body>
+ 
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="index.html">jade<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">home</a></li>
+      <li><a href="#about">about</a></li>
+      <li><a href="page2.html">contact</a></li>
+    </ul>
+  </nav>
+ 
+ 
+  <div class="hero">
+    <div class="hero-text">
+      
+ 
+     
+      <h1 class="hero-name">
+        Jade<br /><span class="highlight">Ashley</span><br />Bino
+      </h1>
+ 
+      <!-- EDITABLE: Change course/description below -->
+      <p class="hero-course">
+        <strong>BS Information Technology</strong> — specializing in<br />
+        Mobile &amp; Web Applications at<br />National University.
+      </p>
+ 
+      <div class="hero-cta">
+        <a href="#about" class="btn btn-primary">explore &darr;</a>
+        <a href="page2.html" class="btn btn-ghost">say hello &rarr;</a>
+      </div>
+    </div>
+ 
+    <div class="hero-photo-wrap">
+      <div class="hero-photo-card">
+        <!-- EDITABLE: Replace src with your image path, e.g. src="jade-photo.jpg" -->
+        <img src="ja.jpg" alt="Jade Ashley Bino" />
+        <div class="photo-tag">
+          <span>@jade</span> &nbsp;&middot;&nbsp; IT student
+        </div>
+      </div>
+    </div>
+  </div>
+ 
+  
+  <section id="about">
+    <div class="section-label">who i am</div>
+    <h2 class="section-title">A bit about me.</h2>
+ 
+    <div class="about-grid">
+ 
+      
+      <div class="about-card">
+        <h3>background</h3>
+        <p>
+          Hi, I'm <strong>Jade Ashley Bino</strong> — an IT student from National University
+          passionate about building things for the web and mobile platforms.
+          I'm always curious about how design and code can come together to create
+          something people actually enjoy using.
+        </p>
+      </div>
+ 
+      <div class="about-card">
+        <h3>currently</h3>
+        <p>
+          Studying <strong>BS Information Technology</strong> with a specialization
+          in <strong>Mobile &amp; Web Applications</strong>. I'm in the process of
+          sharpening my skills in HTML, CSS, and JavaScript — and I enjoy every step
+          of the learning curve.
+        </p>
+      </div>
+ 
+      <!-- EDITABLE: Hobbies section -->
+      <div class="about-card wide">
+        <h3>things i enjoy</h3>
+        <p style="margin-bottom: 1.25rem;">
+          Outside of code, you'll probably find me on the volleyball court, messing around
+          with music, or just <strong>coding for fun</strong> to push my own limits.
+        </p>
+        <div class="hobbies-row">
+          <!-- EDITABLE: Add or remove hobby tags below -->
+          <span class="hobby-tag"><span class="hobby-icon">&#127944;</span> Volleyball</span>
+          <span class="hobby-tag"><span class="hobby-icon">&#127925;</span> Music</span>
+          <span class="hobby-tag"><span class="hobby-icon">&#128187;</span> Coding</span>
+          <span class="hobby-tag"><span class="hobby-icon">&#128218;</span> Learning</span>
+        </div>
+      </div>
+ 
+    </div>
+  </section>
+ 
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2025 Jade Ashley Bino</p>
+    <a href="contact.html">let's connect &rarr;</a>
+  </footer>
+ 
+</body>
+</html>

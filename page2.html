@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resume — Jade Ashley Bino</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet" />
+  <style>
+    /* ==============================================
+       DESIGN SYSTEM — do not edit these
+       ============================================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+    :root {
+      --black:      #0a0a0f;
+      --blue:       #1a6bff;
+      --blue-dark:  #0d45cc;
+      --blue-glow:  rgba(26,107,255,0.15);
+      --white:      #f5f5f5;
+      --grey:       #1c1c28;
+      --grey-light: #2a2a3d;
+      --grey-muted: #6b6b88;
+      --border:     rgba(26,107,255,0.25);
+    }
+ 
+    html { scroll-behavior: smooth; }
+ 
+    body {
+      font-family: "DM Sans", sans-serif;
+      background: var(--black);
+      color: var(--white);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+ 
+    /* noise overlay */
+    body::before {
+      content: "";
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 0; opacity: 0.45;
+    }
+ 
+    /* ambient blob */
+    body::after {
+      content: "";
+      position: fixed;
+      width: 550px; height: 550px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(26,107,255,0.10) 0%, transparent 70%);
+      bottom: -120px; right: -120px;
+      pointer-events: none; z-index: 0;
+    }
+ 
+    /* ==============================================
+       NAV
+       ============================================== */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.25rem 3rem;
+      backdrop-filter: blur(14px);
+      background: rgba(10,10,15,0.78);
+      border-bottom: 1px solid var(--border);
+    }
+ 
+    .nav-logo {
+      font-family: "Syne", sans-serif; font-weight: 800; font-size: 1.1rem;
+      letter-spacing: -0.02em; color: var(--white); text-decoration: none;
+    }
+    .nav-logo span { color: var(--blue); }
+ 
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+ 
+    .nav-links a {
+      color: var(--grey-muted); text-decoration: none;
+      font-size: 0.875rem; font-weight: 300;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      transition: color 0.2s; position: relative;
+    }
+    .nav-links a::after {
+      content: ""; position: absolute; bottom: -4px; left: 0;
+      width: 0; height: 1px; background: var(--blue); transition: width 0.3s;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-links a.active { color: var(--blue); }
+    .nav-links a.active::after { width: 100%; }
+ 
+    /* ==============================================
+       PAGE WRAPPER
+       ============================================== */
+    .page {
+      position: relative; z-index: 1;
+      max-width: 1100px; margin: 0 auto;
+      padding: 8rem 3rem 5rem;
+      display: flex; flex-direction: column; gap: 5rem;
+    }
+ 
+    /* ==============================================
+       SECTION LABELS & TITLES
+       ============================================== */
+    .section-label {
+      display: flex; align-items: center; gap: 0.75rem;
+      font-size: 0.68rem; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--blue);
+      margin-bottom: 1.2rem;
+    }
+    .section-label::before {
+      content: ""; width: 2rem; height: 1px; background: var(--blue);
+    }
+ 
+    .section-title {
+      font-family: "Syne", sans-serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 800; line-height: 1.05;
+      letter-spacing: -0.02em; margin-bottom: 2.5rem;
+    }
+ 
+    .section-title .outline {
+      -webkit-text-stroke: 1px var(--blue);
+      color: transparent;
+    }
+ 
+    /* ==============================================
+       ABOUT ME SECTION
+       ============================================== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 2rem; align-items: start;
+    }
+ 
+    /* EDITABLE: photo card */
+    .about-photo-wrap {
+      position: relative;
+    }
+    .about-photo-wrap::before {
+      content: ""; position: absolute; inset: -2px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--blue) 0%, transparent 60%);
+      z-index: -1;
+    }
+    .about-photo-card {
+      background: var(--grey); border-radius: 14px;
+      overflow: hidden; border: 1px solid var(--border);
+      transition: transform 0.4s;
+    }
+    .about-photo-card:hover { transform: scale(1.02) rotate(-0.5deg); }
+    .about-photo-card img {
+      width: 100%; display: block; object-fit: cover;
+    }
+ 
+    /* EDITABLE: text card */
+    .about-text-card {
+      background: var(--grey); border: 1px solid var(--border);
+      border-radius: 16px; padding: 2.25rem;
+      transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    }
+    .about-text-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--blue);
+      box-shadow: 0 16px 48px rgba(26,107,255,0.15);
+    }
+    .about-text-card h3 {
+      font-size: 0.65rem; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--blue); margin-bottom: 1rem;
+    }
+    /* EDITABLE: change the paragraph text inside this card */
+    .about-text-card p {
+      font-size: 0.95rem; line-height: 1.85;
+      color: var(--grey-muted); font-weight: 300;
+    }
+    .about-text-card p strong { color: var(--white); font-weight: 400; }
+ 
+    /* ==============================================
+       HOBBIES SECTION
+       ============================================== */
+    /* EDITABLE: add/remove .hobby-tag spans */
+    .hobbies-row { display: flex; gap: 1rem; flex-wrap: wrap; }
+ 
+    .hobby-tag {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      padding: 0.85rem 1.6rem;
+      background: var(--grey); border: 1px solid var(--border);
+      border-radius: 100px; font-size: 0.9rem; font-weight: 300;
+      color: var(--grey-muted); transition: all 0.3s; cursor: default;
+    }
+    .hobby-tag:hover {
+      background: var(--blue-glow); border-color: var(--blue);
+      color: var(--white); transform: scale(1.06);
+    }
+    .hobby-icon { font-size: 1.1rem; }
+ 
+    /* ==============================================
+       FAVORITE WEBSITES SECTION
+       ============================================== */
+    /* EDITABLE: add/remove .site-link anchors */
+    .sites-list {
+      display: flex; flex-direction: column; gap: 1rem;
+      counter-reset: sites;
+    }
+ 
+    .site-link {
+      counter-increment: sites;
+      display: flex; align-items: center; gap: 1.5rem;
+      background: var(--grey); border: 1px solid var(--border);
+      border-radius: 14px; padding: 1.4rem 1.75rem;
+      text-decoration: none; color: inherit;
+      transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+      position: relative; overflow: hidden;
+    }
+    .site-link::before {
+      content: counter(sites, decimal-leading-zero);
+      font-family: "Syne", sans-serif; font-weight: 800;
+      font-size: 0.75rem; color: var(--blue);
+      opacity: 0.6; min-width: 1.8rem;
+    }
+    .site-link::after {
+      content: "";
+      position: absolute; left: 0; top: 0; bottom: 0;
+      width: 3px; background: var(--blue);
+      transform: scaleY(0); transform-origin: bottom;
+      transition: transform 0.3s;
+    }
+    .site-link:hover {
+      transform: translateX(6px);
+      border-color: var(--blue);
+      box-shadow: 0 8px 32px rgba(26,107,255,0.18);
+    }
+    .site-link:hover::after { transform: scaleY(1); }
+ 
+    .site-info { flex: 1; }
+    /* EDITABLE: site name and description */
+    .site-name {
+      font-family: "Syne", sans-serif; font-size: 1rem;
+      font-weight: 700; color: var(--white); margin-bottom: 0.2rem;
+    }
+    .site-desc {
+      font-size: 0.8rem; color: var(--grey-muted); font-weight: 300;
+    }
+ 
+    .site-arrow {
+      font-size: 1.1rem; color: var(--grey-muted);
+      transition: color 0.3s, transform 0.3s;
+    }
+    .site-link:hover .site-arrow {
+      color: var(--blue); transform: translateX(4px);
+    }
+ 
+    /* ==============================================
+       CONTACT SECTION
+       ============================================== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+ 
+    /* EDITABLE: each .contact-card — change href, icon, label, value */
+    .contact-card {
+      background: var(--grey); border: 1px solid var(--border);
+      border-radius: 16px; padding: 1.75rem;
+      text-decoration: none; color: inherit; display: block;
+      transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    }
+    .contact-card:hover {
+      transform: translateY(-8px) rotate(0.4deg);
+      border-color: var(--blue);
+      box-shadow: 0 20px 60px rgba(26,107,255,0.18);
+    }
+    .contact-card .card-icon {
+      font-size: 1.6rem; margin-bottom: 1.25rem; display: block;
+    }
+    .contact-card .card-label {
+      font-size: 0.65rem; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--blue); margin-bottom: 0.4rem;
+    }
+    .contact-card .card-value {
+      font-size: 0.88rem; color: var(--white);
+      font-weight: 300; word-break: break-all;
+    }
+    .contact-card .card-action {
+      margin-top: 1rem; font-size: 0.75rem;
+      color: var(--grey-muted);
+      display: flex; align-items: center; gap: 0.4rem;
+      transition: color 0.2s;
+    }
+    .contact-card:hover .card-action { color: var(--blue); }
+ 
+    /* ==============================================
+       FOOTER
+       ============================================== */
+    footer {
+      position: relative; z-index: 1;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding: 2rem 3rem;
+      display: flex; justify-content: space-between; align-items: center;
+      max-width: 1100px; margin: 0 auto;
+    }
+    /* EDITABLE: footer text */
+    footer p { font-size: 0.8rem; color: var(--grey-muted); font-weight: 300; }
+    footer a { color: var(--blue); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+ 
+    /* ==============================================
+       ANIMATIONS
+       ============================================== */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .animate { animation: fadeSlideUp 0.55s ease both; }
+    .d1 { animation-delay: 0.05s; }
+    .d2 { animation-delay: 0.12s; }
+    .d3 { animation-delay: 0.20s; }
+    .d4 { animation-delay: 0.28s; }
+ 
+    /* scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--black); }
+    ::-webkit-scrollbar-thumb { background: var(--grey-light); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--blue); }
+  </style>
+</head>
+<body>
+ 
+ 
+  <nav>
+    <a class="nav-logo" href="index.html">jade<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">home</a></li>
+      <li><a href="contact.html" class="active">resume</a></li>
+    </ul>
+  </nav>
+ 
+  <div class="page">
+ 
+    
+    <section id="about" class="animate d1">
+      <div class="section-label">who i am</div>
+      <h2 class="section-title">About <span class="outline">Me.</span></h2>
+ 
+      <div class="about-grid">
+        <div class="about-photo-wrap">
+          <div class="about-photo-card">
+            <!-- EDITABLE: replace src with your image filename -->
+            <img src="ja.jpg" alt="Jade Ashley Bino" />
+          </div>
+        </div>
+ 
+        <div class="about-text-card">
+          <h3>background</h3>
+          <!-- EDITABLE: change the paragraph text below -->
+          <p>
+            Hello! I am <strong>Jade Ashley Bino</strong>, a student at
+            <strong>National University</strong> currently taking up
+            <strong>Bachelor of Science in Information Technology</strong>
+            with Specialization in Mobile and Web Applications.
+            I have a passion for learning new technologies and building
+            creative projects that push my limits every day.
+          </p>
+        </div>
+      </div>
+    </section>
+ 
+    <!-- ============ HOBBIES ============ -->
+    <section id="hobbies" class="animate d2">
+      <div class="section-label">what i do for fun</div>
+      <h2 class="section-title">My <span class="outline">Hobbies.</span></h2>
+ 
+      <!-- EDITABLE: add/remove hobby-tag spans; change emoji and label text -->
+      <div class="hobbies-row">
+        <span class="hobby-tag"><span class="hobby-icon">&#127944;</span> Playing Volleyball</span>
+        <span class="hobby-tag"><span class="hobby-icon">&#127925;</span> Singing &amp; Music</span>
+        <span class="hobby-tag"><span class="hobby-icon">&#128187;</span> Coding</span>
+        <span class="hobby-tag"><span class="hobby-icon">&#127947;</span> Playing Sports</span>
+        <span class="hobby-tag"><span class="hobby-icon">&#127911;</span> Listening to Music</span>
+      </div>
+    </section>
+ 
+    <!-- ============ FAVORITE WEBSITES ============ -->
+    <section id="websites" class="animate d3">
+      <div class="section-label">sites i always open</div>
+      <h2 class="section-title">Favorite <span class="outline">Websites.</span></h2>
+ 
+      <!-- EDITABLE: add/remove .site-link anchors; change href, site-name, site-desc -->
+      <div class="sites-list">
+ 
+        <a href="https://open.spotify.com/" target="_blank" class="site-link">
+          <div class="site-info">
+            <div class="site-name">Spotify</div>
+            <div class="site-desc">open.spotify.com &nbsp;&mdash;&nbsp; music streaming</div>
+          </div>
+          <span class="site-arrow">&#8594;</span>
+        </a>
+ 
+        <a href="https://github.com/" target="_blank" class="site-link">
+          <div class="site-info">
+            <div class="site-name">GitHub</div>
+            <div class="site-desc">github.com &nbsp;&mdash;&nbsp; code hosting &amp; collaboration</div>
+          </div>
+          <span class="site-arrow">&#8594;</span>
+        </a>
+ 
+        <a href="https://www.youtube.com/" target="_blank" class="site-link">
+          <div class="site-info">
+            <div class="site-name">YouTube</div>
+            <div class="site-desc">youtube.com &nbsp;&mdash;&nbsp; videos, tutorials &amp; more</div>
+          </div>
+          <span class="site-arrow">&#8594;</span>
+        </a>
+ 
+      </div>
+    </section>
+ 
+    <!-- ============ CONTACT ============ -->
+    <section id="contact" class="animate d4">
+      <div class="section-label">get in touch</div>
+      <h2 class="section-title">Let's <span class="outline">Connect.</span></h2>
+ 
+      <!-- EDITABLE: update href, card-value, card-action text per card -->
+      <div class="contact-grid">
+ 
+        <a href="mailto:binojp@students.national-u.edu.ph" class="contact-card">
+          <span class="card-icon">&#128139;</span>
+          <div class="card-label">email</div>
+          <!-- EDITABLE: replace with your email -->
+          <div class="card-value">binojp@students.national-u.edu.ph</div>
+          <div class="card-action">send a message &rarr;</div>
+        </a>
+ 
+        <!-- EDITABLE: replace href with your actual GitHub profile URL -->
+        <a href="https://github.com/" target="_blank" class="contact-card">
+          <span class="card-icon">&#128025;</span>
+          <div class="card-label">github</div>
+          <!-- EDITABLE: replace with your GitHub username -->
+          <div class="card-value">github.com/jade</div>
+          <div class="card-action">view profile &rarr;</div>
+        </a>
+ 
+        <div class="contact-card">
+          <span class="card-icon">&#127979;</span>
+          <div class="card-label">school</div>
+          <!-- EDITABLE: replace with your school -->
+          <div class="card-value">National University Manila</div>
+          <div class="card-action">BSIT — Mobile &amp; Web Apps</div>
+        </div>
+ 
+      </div>
+    </section>
+ 
+  </div><!-- end .page -->
+ 
+  <!-- ============ FOOTER ============ -->
+  <footer>
+    <!-- EDITABLE: footer copyright and email -->
+    <p>&copy; 2025 Jade Ashley Bino</p>
+    <p>
+      <a href="mailto:binojp@students.national-u.edu.ph">
+        binojp@students.national-u.edu.ph
+      </a>
+    </p>
+  </footer>
+ 
+</body>
+</html>
